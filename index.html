@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ロブロックスにログイン</title>
+<meta name="description" content="Roblox アカウントにログインするか、新規登録して新しいアカウントを作成します。">
+
+<!-- ================= OGP（LINEプレビュー用） ================= -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roblox">
+<meta property="og:title" content="ロブロックスにログイン">
+<meta property="og:description" content="Roblox アカウントにログインするか、新規登録して新しいアカウントを作成します。">
+<meta property="og:url" content="https://www-roblox-login.me-ja-jp.workers.dev/">
+<meta property="og:image" content="https://www-roblox-login.me-ja-jp.workers.dev/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Roblox アイコン">
+
+<!-- Twitter / X カード -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ロブロックスにログイン">
+<meta name="twitter:description" content="Roblox アカウントにログインするか、新規登録して新しいアカウントを作成します。">
+<meta name="twitter:image" content="https://www-roblox-login.me-ja-jp.workers.dev/ogp.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Montserrat", "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #050608;
+    color: #ffffff;
+    overflow-x: hidden;
+    min-height: 100vh;
+    letter-spacing: 0.01em;
+  }
+
+  /* ================= 背景 ================= */
+  .background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: #06070a;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .bg-collage {
+    position: absolute;
+    inset: -12%;
+    transform: rotate(-10deg) scale(1.1);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 190px;
+    gap: 24px 20px;
+    opacity: 0.78;
+    filter: brightness(0.72) contrast(1.08) saturate(1.1);
+  }
+
+  .bg-item {
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.85);
+    border: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 10px;
+    font-weight: 900;
+    font-size: 19px;
+    letter-spacing: 0.4px;
+    color: #fff;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.95);
+    background-size: cover;
+    background-position: center;
+  }
+
+  .i1  { background: linear-gradient(135deg, #1e4d7b 0%, #0b1c2e 65%, #3a2a1a 100%); transform: rotate(-5deg) translateY(8px); }
+  .i2  { background: radial-gradient(circle at 35% 35%, #d65421, #351408 70%); transform: rotate(4deg) translateY(-12px); }
+  .i3  { background: linear-gradient(135deg, #2f2340, #0d0a14 75%); transform: rotate(-3deg); }
+  .i4  { background: radial-gradient(circle at 40% 40%, #a34a1c, #1c0c05 75%); transform: rotate(6deg); }
+  .i5  { background: linear-gradient(135deg, #d9d2c5, #4a4033 70%); color: #1a1a1a; text-shadow: none; transform: rotate(-2deg) translateY(-10px); }
+  .i6  { background: linear-gradient(135deg, #a81c1c, #2a0606 75%); transform: rotate(5deg); }
+  .i7  { background: radial-gradient(circle, #e0b022, #4a3404 80%); color: #2e1d00; text-shadow: none; transform: rotate(-4deg); }
+  .i8  { background: linear-gradient(135deg, #1d3a6e, #091326 75%); transform: rotate(3deg) translateY(-8px); }
+  .i9  { background: radial-gradient(circle, #3f743d, #0d1c0d 80%); transform: rotate(-6deg); }
+  .i10 { background: linear-gradient(135deg, #703094, #1b0a26 80%); transform: rotate(7deg); }
+  .i11 { background: linear-gradient(135deg, #b34b1a, #2b1103 80%); transform: rotate(-3deg) translateY(10px); }
+  .i12 { background: radial-gradient(circle, #37728f, #0c1d26 80%); transform: rotate(4deg); }
+  .i13 { background: linear-gradient(135deg, #2a3b4f, #0a1017 75%); transform: rotate(-5deg); }
+  .i14 { background: radial-gradient(circle, #8f2f5a, #260a17 80%); transform: rotate(3deg); }
+  .i15 { background: linear-gradient(135deg, #6b7a2c, #1a1f08 80%); transform: rotate(-4deg) translateY(-8px); }
+  .i16 { background: radial-gradient(circle, #c46d1e, #2e1604 80%); transform: rotate(5deg); }
+  .i17 { background: linear-gradient(135deg, #263d64, #0a1220 80%); transform: rotate(-2deg); }
+  .i18 { background: radial-gradient(circle, #7b2929, #1f0808 80%); transform: rotate(6deg); }
+
+  .background::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(5,6,8,0.22) 0%, rgba(5,6,8,0.68) 65%, #040507 100%);
+    pointer-events: none;
+  }
+
+  /* ================= ヘッダー（PC版） ================= */
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: rgba(16, 18, 22, 0.96);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    z-index: 10;
+    gap: 28px;
+  }
+
+  .logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .logo-svg {
+    height: 23px;
+    width: auto;
+    display: block;
+    user-select: none;
+    flex-shrink: 0;
+  }
+
+  .mobile-logo-icon { display: none; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 26px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #e2e6ec;
+    white-space: nowrap;
+    letter-spacing: 0.01em;
+  }
+
+  .nav-links a {
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover { color: #ffffff; }
+
+  .search-bar {
+    flex: 1;
+    max-width: 360px;
+    height: 36px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    color: #a0a6b0;
+    font-size: 13px;
+    font-weight: 500;
+    gap: 8px;
+    letter-spacing: 0.01em;
+    cursor: text;
+  }
+
+  .search-icon {
+    width: 16px;
+    height: 16px;
+    stroke: #a0a6b0;
+    flex-shrink: 0;
+  }
+
+  .search-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    min-width: 0;
+  }
+
+  .search-input::placeholder {
+    color: #a0a6b0;
+    font-weight: 500;
+  }
+
+  .mobile-search-btn { display: none; }
+
+  .header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  .btn-signup {
+    background: #335fff;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .btn-login-top {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 8px;
+    padding: 8px 20px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ================= ログインカード ================= */
+  .main-wrapper {
+    position: relative;
+    z-index: 5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 56px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .login-card {
+    background: #232527;
+    width: 100%;
+    max-width: 468px;
+    border-radius: 6px;
+    padding: 34px 28px 26px;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.78);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .login-title {
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 0.01em;
+  }
+
+  .input-field {
+    width: 100%;
+    height: 46px;
+    background: #303337;
+    border: 1px solid #45494e;
+    border-radius: 6px;
+    padding: 0 14px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 12px;
+    outline: none;
+    letter-spacing: 0.01em;
+  }
+
+  .input-field::placeholder {
+    color: #b4b9c0;
+    font-weight: 400;
+  }
+
+  .btn-login-submit {
+    width: 100%;
+    height: 46px;
+    background: #2b2d30;
+    border: 1px solid #9da3ab;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 2px;
+    margin-bottom: 18px;
+    letter-spacing: 0.01em;
+  }
+
+  .forgot-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #f0f2f5;
+    text-align: center;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    cursor: pointer;
+    max-width: 310px;
+    letter-spacing: 0.01em;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: #3b3e42;
+    margin-bottom: 18px;
+  }
+
+  .btn-alt {
+    width: 100%;
+    height: 42px;
+    background: #34373b;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: 0.01em;
+  }
+
+  .signup-footer {
+    margin-top: 14px;
+    font-size: 13px;
+    color: #e0e3e8;
+    text-align: center;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  .signup-footer a {
+    font-weight: 600;
+    color: #fff;
+    margin-left: 4px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+
+  .signup-footer a:hover { text-decoration: underline; }
+
+  /* ================= モバイル（縦長画面） ================= */
+  @media (max-width: 768px) {
+    header {
+      height: auto;
+      padding: 8px 10px 6px;
+      background: #16181b;
+      position: fixed;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 30px 1fr auto;
+      grid-template-rows: auto auto;
+      align-items: center;
+      gap: 8px 8px;
+    }
+
+    .logo-link { display: none !important; }
+
+    .mobile-logo-icon {
+      display: block;
+      grid-column: 1;
+      grid-row: 1;
+      width: 27px;
+      height: 27px;
+      background: #ffffff;
+      transform: rotate(15deg);
+      border-radius: 1.5px;
+      position: relative;
+      cursor: pointer;
+      text-decoration: none;
+      margin-left: 2px;
+    }
+
+    .mobile-logo-icon::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: #16181b;
+      border-radius: 0.5px;
+    }
+
+    .header-right {
+      grid-column: 3;
+      grid-row: 1;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: nowrap;
+    }
+
+    .btn-signup {
+      padding: 5px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .btn-login-top {
+      padding: 4px 12px;
+      font-size: 14px;
+      font-weight: 700;
+      border-radius: 7px;
+      white-space: nowrap;
+    }
+
+    .mobile-search-btn {
+      display: flex;
+      width: 30px;
+      height: 30px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 8px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+
+    .mobile-search-btn svg { width: 18px; height: 18px; stroke: #d0d4dc; }
+
+    .search-bar { display: none; }
+
+    .nav-links {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0;
+      padding: 4px 2px 2px;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    header.search-open .search-bar {
+      display: flex;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      width: 190px;
+      height: 34px;
+      background: #16181b;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 7px;
+      padding: 0 10px;
+      gap: 6px;
+      overflow: hidden;
+      position: absolute;
+      left: 10px;
+      top: 47px;
+      z-index: 3;
+    }
+
+    header.search-open .nav-links {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-content: space-between;
+      padding-left: 132px;
+      overflow: hidden;
+    }
+
+    header.search-open .search-input {
+      display: block;
+      flex: 1;
+      font-size: 14px;
+      color: #ffffff;
+      min-width: 0;
+    }
+
+    header.search-open .search-input::placeholder {
+      color: #b4b9c0;
+      font-weight: 600;
+    }
+
+    header.search-open .search-icon {
+      width: 16px;
+      height: 16px;
+      stroke: #b4b9c0;
+    }
+
+    .main-wrapper {
+      padding-top: 98px;
+      padding-left: 8px;
+      padding-right: 8px;
+      padding-bottom: 16px;
+      align-items: flex-start;
+    }
+
+    .login-card {
+      max-width: 100%;
+      padding: 26px 14px 22px;
+      border-radius: 3px;
+    }
+
+    .login-title {
+      font-size: 25px;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .input-field {
+      height: 46px;
+      font-size: 14px;
+      margin-bottom: 11px;
+      border-radius: 6px;
+    }
+
+    .btn-login-submit {
+      height: 44px;
+      font-size: 15px;
+      margin-bottom: 16px;
+      border-radius: 6px;
+    }
+
+    .forgot-link {
+      font-size: 14px;
+      max-width: 330px;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .divider { margin-bottom: 16px; }
+
+    .btn-alt {
+      height: 42px;
+      font-size: 14px;
+      margin-bottom: 10px;
+      border-radius: 6px;
+    }
+
+    .signup-footer {
+      margin-top: 16px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    .bg-collage {
+      inset: -8%;
+      grid-template-columns: repeat(2, 1fr);
+      grid-auto-rows: 165px;
+      gap: 18px 12px;
+      transform: rotate(-7deg) scale(1.15);
+      opacity: 0.85;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <div class="background">
+    <div class="bg-collage">
+      <div class="bg-item i1">JAIL BREAK</div>
+      <div class="bg-item i2">SHARK BITE</div>
+      <div class="bg-item i3">DOORS</div>
+      <div class="bg-item i4">DRIVING EMPIRE</div>
+      <div class="bg-item i5">TOWER HEROES</div>
+      <div class="bg-item i6">PIGGY</div>
+      <div class="bg-item i7">ADOPT ME!</div>
+      <div class="bg-item i8">UNIVERSE FOOTBALL</div>
+      <div class="bg-item i9">DANDY'S WORLD</div>
+      <div class="bg-item i10">RIVALS</div>
+      <div class="bg-item i11">SHAWARMA ANOMALIES</div>
+      <div class="bg-item i12">BLOX FRUITS</div>
+      <div class="bg-item i13">BEDWARS</div>
+      <div class="bg-item i14">DRESS TO IMPRESS</div>
+      <div class="bg-item i15">ANIME VANGUARD</div>
+      <div class="bg-item i16">BROOKHAVEN</div>
+      <div class="bg-item i17">MURDER MYSTERY 2</div>
+      <div class="bg-item i18">ARSENAL</div>
+    </div>
+  </div>
+
+  <header id="siteHeader">
+    <a class="logo-link" href="https://www.roblox.com/ja/CreateAccount" aria-label="ROBLOX">
+      <svg class="logo-svg" viewBox="0 0 160 30" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 2h13.5c6.2 0 10.2 3 10.2 8.3 0 3.8-2 6.4-5.4 7.5L26.5 28h-8.2l-5-9.2H9.8V28H2V2zm7.8 6.2v4.9h5.2c2.3 0 3.6-1 3.6-2.5s-1.3-2.4-3.6-2.4h-5.2z"/>
+        <g transform="translate(38 15) rotate(15) translate(-11 -11)">
+          <path d="M0 0h22v22H0V0zm7.2 7.2v7.6h7.6V7.2H7.2z" fill-rule="evenodd"/>
+        </g>
+        <path d="M51 2h14.2c6 0 9.8 2.6 9.8 6.8 0 2.7-1.4 4.6-4 5.6 3.2 1 4.9 3.1 4.9 6.2 0 4.7-4 7.4-10.4 7.4H51V2zm7.6 5.8v4.4h5.6c2.1 0 3.3-.8 3.3-2.2 0-1.4-1.2-2.2-3.3-2.2h-5.6zm0 10v5h6.2c2.4 0 3.7-.9 3.7-2.5 0-1.6-1.3-2.5-3.7-2.5h-6.2z"/>
+        <path d="M78 2h7.8v19.8h13.5V28H78V2z"/>
+        <path d="M111 1.5c7.8 0 13.2 5.4 13.2 13.5s-5.4 13.5-13.2 13.5-13.2-5.4-13.2-13.5 5.4-13.5 13.2-13.5zm0 6.2c-3.3 0-5.4 2.6-5.4 7.3s2.1 7.3 5.4 7.3 5.4-2.6 5.4-7.3-2.1-7.3-5.4-7.3z" fill-rule="evenodd"/>
+        <path d="M121 2h8.3l5.5 8.5L140.3 2H148l-9.4 12.8L148.5 28h-8.4l-5.6-8.7-5.6 8.7h-8.4l9.8-13.2L121 2z"/>
+      </svg>
+    </a>
+
+    <a class="mobile-logo-icon" href="https://www.roblox.com/ja/CreateAccount" aria-label="ROBLOX"></a>
+
+    <nav class="nav-links">
+      <a href="https://www.roblox.com/ja/charts?device=high_end_phone&country=jp">ランキング</a>
+      <a href="https://www.roblox.com/ja/catalog">マーケットプレイス</a>
+      <a href="https://www.roblox.com/ja/landing">制作</a>
+      <a href="https://www.roblox.com/ja/upgrades/robux?ctx=navpopover">Robux</a>
+    </nav>
+
+    <div class="search-bar">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+      <input type="text" class="search-input" placeholder="サーチ" aria-label="サーチ">
+    </div>
+
+    <button class="mobile-search-btn" id="mobileSearchBtn" aria-label="検索を開く">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="7"></circle>
+        <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+      </svg>
+    </button>
+
+    <div class="header-right">
+      <a class="btn-signup" href="https://www.roblox.com/ja/CreateAccount">新規登録</a>
+      <button class="btn-login-top" onclick="window.location.reload()">ログイン</button>
+    </div>
+  </header>
+
+  <main class="main-wrapper">
+    <div class="login-card">
+      <h1 class="login-title">ロブロックスにログイン</h1>
+
+      <input
+        type="text"
+        id="usernameInput"
+        class="input-field"
+        placeholder="ユーザーネーム/メールアドレス/電話番号"
+        inputmode="email"
+        autocomplete="username"
+        pattern="[A-Za-z0-9@._\-+]*"
+      >
+
+      <input
+        type="password"
+        id="passwordInput"
+        class="input-field"
+        placeholder="パスワード"
+        inputmode="text"
+        autocomplete="current-password"
+        pattern="[\x21-\x7E]*"
+      >
+
+      <button class="btn-login-submit" type="button" id="loginSubmitBtn">ログイン</button>
+
+      <div class="forgot-link">
+        パスワード、またはユーザーネームをお忘れですか？
+      </div>
+
+      <div class="divider"></div>
+
+      <button class="btn-alt" type="button">ワンタイムコードをメールで送信</button>
+      <button class="btn-alt" type="button">クイックサインイン</button>
+      <button class="btn-alt" type="button">その他のログインオプション</button>
+
+      <div class="signup-footer">
+        アカウントをお持ちではありませんか？
+        <a href="https://www.roblox.com/ja/CreateAccount">新規登録</a>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const usernameInput = document.getElementById('usernameInput');
+    const passwordInput = document.getElementById('passwordInput');
+    const header = document.getElementById('siteHeader');
+    const mobileSearchBtn = document.getElementById('mobileSearchBtn');
+    const searchInput = document.querySelector('.search-input');
+    const loginSubmitBtn = document.getElementById('loginSubmitBtn');
+
+    usernameInput.addEventListener('input', () => {
+      usernameInput.value = usernameInput.value.replace(/[^A-Za-z0-9@._\-+]/g, '');
+    });
+
+    passwordInput.addEventListener('input', () => {
+      passwordInput.value = passwordInput.value.replace(/[^\x21-\x7E]/g, '');
+    });
+
+    [usernameInput, passwordInput].forEach(input => {
+      input.addEventListener('compositionend', () => {
+        if (input === usernameInput) {
+          input.value = input.value.replace(/[^A-Za-z0-9@._\-+]/g, '');
+        } else {
+          input.value = input.value.replace(/[^\x21-\x7E]/g, '');
+        }
+      });
+    });
+
+    mobileSearchBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      header.classList.toggle('search-open');
+      if (header.classList.contains('search-open')) {
+        setTimeout(() => searchInput.focus(), 50);
+      }
+    });
+
+    document.querySelector('.search-bar').addEventListener('click', (e) => {
+      e.stopPropagation();
+    });
+
+    document.addEventListener('click', () => {
+      if (header.classList.contains('search-open')) {
+        header.classList.remove('search-open');
+      }
+    });
+
+    loginSubmitBtn.addEventListener('click', () => {
+      if (usernameInput.value.trim() !== '' && passwordInput.value.trim() !== '') {
+        window.location.href = 'https://www.roblox.com/ja';
+      }
+    });
+  </script>
+
+</body>
+</html>
